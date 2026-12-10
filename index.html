@@ -494,6 +494,16 @@ html.web .wnow button{width:34px;height:34px;flex:none;border-radius:50%;border:
   if(m) m.setAttribute('content', t==='light'?'#f7f3e9':'#070b14');
 }catch(e){}})();
 </script>
+<style id="dua-patch">
+/* ==== patch: صدقة جارية banner = beige like the Ramadan style, no "تم", auto-hide 3s ==== */
+.dua-bn .card{
+  background:linear-gradient(100deg,#f3e3bd,#fffdf7)!important;
+  border:1px solid #c8a45a4d!important;
+  box-shadow:0 18px 40px #7a5c1c33,inset 0 1px 0 #ffffffb3!important;
+}
+.dua-bn .card .dua-tx b{color:#2a2114!important}
+.dua-bn .card .dua-tx span{color:#4a3f2c!important}
+</style>
 </head>
 <body>
 <div class="splash" id="splash"><div class="wm">تدبر</div></div>
@@ -630,7 +640,7 @@ function toggleTheme(){
 var DUA={t:'صدقة جارية عن محمد أحمد جنيدي', s:'أرجو الدعاء لي ولوالدي', ok:'تم', cred:'صدقة جارية عن محمد أحمد جنيدي'};
 function duaText(){ return DUA; }
 /* الدعاء بينزل من فوق زي النوتيفكيشن، ومش بيقفل التطبيق: مفيش ستار ومفيش حاجة لازم تتقفل قبل الاستخدام. */
-var DUA_MS=7000;
+var DUA_MS=3000;
 function duaChrome(){
   /* القاعدة: الأزرار تختفي لو البانر فعلًا معروض وإحنا في الرئيسية، مش بناءً على علم محتاج تحديث. */
   try{
@@ -648,7 +658,6 @@ function duaBanner(){
   el.id='duabn'; el.className='dua-bn'; el.setAttribute('dir','rtl');
   el.innerHTML='<div class="card">'+
     '<div class="dua-tx"><b>'+esc(t.t)+'</b><span>'+esc(t.s)+'</span></div>'+
-    '<button class="dua-ok" type="button">'+esc(t.ok)+'</button>'+
   '</div>';
   document.body.appendChild(el);
   duaChrome();
@@ -656,10 +665,8 @@ function duaBanner(){
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('in'); }); });
   function arm(ms){ clearTimeout(timer); timer=setTimeout(function(){ duaHide(el); },ms); }
   arm(DUA_MS);
-  card.querySelector('.dua-ok').addEventListener('click',function(){ duaHide(el); });
   var y0=null, dy=0;
   card.addEventListener('pointerdown',function(e){
-    if(e.target.closest('.dua-ok')) return;
     y0=e.clientY; dy=0; clearTimeout(timer); el.classList.add('drag');
     try{ card.setPointerCapture(e.pointerId); }catch(err){}
   });
